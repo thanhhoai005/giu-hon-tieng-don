@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giữ Hồn Tiếng Đờn – Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EA;--surf:#FFFDF7;--ink:#3B2A20;--mute:#7A6657;--lotus:#B4405F;--wine:#7E2A44;--cream:#F1E3C0;--wood:#6B4429;--line:#E6D8BB;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1F1612;--surf:#2A1E18;--ink:#F3E8D2;--mute:#BBA78E;--lotus:#E07A98;--wine:#E8A0B4;--cream:#4A3526;--wood:#C79A6B;--line:#4A3829;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1F1612;--surf:#2A1E18;--ink:#F3E8D2;--mute:#BBA78E;--lotus:#E07A98;--wine:#E8A0B4;--cream:#4A3526;--wood:#C79A6B;--line:#4A3829;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.25;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,5vw,2.1rem);color:var(--wine)}
+p{margin:0 0 1em;max-width:62ch}
+button{font:inherit;cursor:pointer}
+a{color:var(--lotus)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1100px;margin:auto}
+.logo{display:flex;align-items:center;gap:8px;font:600 1.05rem Lora,serif;color:var(--wine);text-decoration:none;white-space:nowrap}
+.logo svg{width:28px;height:28px}
+.lang{margin-left:auto;border:1px solid var(--lotus);background:none;color:var(--lotus);border-radius:20px;padding:6px 14px;min-height:40px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px 8px;max-width:1100px;margin:auto;scrollbar-width:none}
+nav a{flex:none;padding:8px 14px;border-radius:20px;text-decoration:none;color:var(--ink);font-size:.95rem;min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--lotus);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a.on{color:#2A1E18}}
+main{max-width:1100px;margin:auto;padding:0 16px 48px}
+.page{display:none}.page.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;margin:0 -16px;padding:56px 24px 64px;color:#FFF6E3;background:linear-gradient(175deg,#7E2A44 0%,#B4405F 45%,#D9885C 78%,#E9C27A 100%);min-height:420px}
+.hero h1{font-size:clamp(1.9rem,7vw,3.2rem);max-width:15em;position:relative;z-index:1;margin-bottom:.4em}
+.hero p{position:relative;z-index:1;font-size:1.05rem}
+.strings{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:.55}
+.strings path{fill:none;stroke:#FFF6E3;stroke-width:1.6;animation:vib 3.2s ease-in-out infinite alternate}
+.strings path:nth-child(2){animation-delay:-.8s}.strings path:nth-child(3){animation-delay:-1.6s}.strings path:nth-child(4){animation-delay:-2.4s}
+@keyframes vib{from{d:path("M0 40 Q150 40 300 40 T600 40")}to{d:path("M0 40 Q150 18 300 40 T600 40")}}
+.btn{display:inline-block;border:0;border-radius:28px;padding:12px 26px;background:#FFF6E3;color:var(--wine);font-weight:600;min-height:44px;text-decoration:none}
+.btn.solid{background:var(--lotus);color:#fff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;color:var(--ink);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--lotus)}
+.ph{aspect-ratio:4/3;border-radius:10px;background:var(--cream);margin-bottom:12px;position:relative;overflow:hidden}.ph svg{width:100%;height:100%;display:block}
+.ph small{position:absolute;left:0;right:0;bottom:0;font:400 .68rem "Be Vietnam Pro",sans-serif;color:#fff;background:rgba(40,22,14,.45);text-align:center;padding:2px 6px}
+.tag{display:inline-block;font-size:.8rem;color:var(--wood);background:var(--cream);border-radius:10px;padding:2px 10px}
+.unesco{margin:36px 0;padding:24px;border-radius:16px;background:var(--cream);border-left:6px solid var(--lotus)}
+.sec{padding-top:32px}
+.search{width:100%;max-width:420px;padding:11px 16px;border:1px solid var(--line);border-radius:24px;background:var(--surf);color:var(--ink);font:inherit;margin:8px 0 20px}
+.tl{border-left:2px solid var(--lotus);margin:20px 0 0 8px;padding-left:18px}
+.tl div{margin-bottom:14px}.tl b{color:var(--wine)}
+.note{font-size:.85rem;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:0 0 16px}
+footer{background:var(--wood);color:#FFF6E3;padding:28px 16px;font-size:.9rem}
+footer div{max-width:1100px;margin:auto}footer p{margin:0 0 6px;max-width:none}
+#ov{position:fixed;inset:0;background:rgba(30,18,12,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#ov.on{display:flex}
+#dlg{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px;animation:up .25s ease}
+@media(min-width:700px){#ov{align-items:center}#dlg{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.x{float:right;border:0;background:var(--cream);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:1.2rem}
+dl{margin:0}dt{font-weight:600;color:var(--wine);margin-top:12px}dd{margin:2px 0 0}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--lotus);color:#fff;font-size:1.2rem;display:none;z-index:25}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--wood);color:#FFF6E3;padding:10px 18px;border-radius:20px;display:none;z-index:60;font-size:.9rem}
+:focus-visible{outline:3px solid var(--lotus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 5v22M12 9v14M20 9v14" stroke="currentColor" stroke-width="1.5"/></svg><span data-i="brand"></span></a>
+<button class="lang" id="lang" aria-label="Language"></button>
+</div>
+<nav id="nav"></nav>
+</header>
+<main>
+<section class="page" id="p-home">
+<div class="hero">
+<h1 data-i="h1"></h1><p data-i="intro"></p>
+<a class="btn" href="#heritage" data-i="start"></a>
+<svg class="strings" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q150 40 300 40 T600 40"/><path d="M0 40 Q150 40 300 40 T600 40" transform="translate(0 -10)"/><path d="M0 40 Q150 40 300 40 T600 40" transform="translate(0 10)"/><path d="M0 40 Q150 40 300 40 T600 40" transform="translate(0 20)"/></svg>
+</div>
+<div class="unesco"><h2 data-i="unT"></h2><p data-i="unP" style="margin:0"></p></div>
+<div class="grid" id="homeCards"></div>
+</section>
+<section class="page" id="p-heritage"><div class="sec"><h2 data-i="n_heritage"></h2><div class="grid" id="herGrid"></div>
+<h3 style="margin-top:28px" data-i="tlT"></h3><div class="tl" id="tl"></div></div></section>
+<section class="page" id="p-instruments"><div class="sec"><h2 data-i="n_instruments"></h2><input class="search" data-q="instGrid" data-ph="search" type="search"><div class="grid" id="instGrid"></div></div></section>
+<section class="page" id="p-artists"><div class="sec"><h2 data-i="n_artists"></h2><p class="note" data-i="mock"></p><input class="search" data-q="artGrid" data-ph="search" type="search"><div class="grid" id="artGrid"></div></div></section>
+<section class="page" id="p-videos"><div class="sec"><h2 data-i="n_videos"></h2><p class="note" data-i="vidNote"></p><div class="grid" id="vidGrid"></div></div></section>
+</main>
+<footer><div><p data-i="fo1"></p><p data-i="fo2"></p><p data-i="fo3"></p></div></footer>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true"></div></div>
+<button id="top" aria-label="Top">↑</button><div id="toast"></div>
+<script>
+const UI={
+brand:["Giữ Hồn Tiếng Đờn","Keeping the Soul of the Đờn"],
+h1:["Lắng nghe hồn quê qua từng tiếng đờn, câu ca","Hear the soul of the countryside in every note and every song"],
+intro:["Đờn ca tài tử là loại hình nghệ thuật dân gian đặc sắc của Nam Bộ, nơi người chơi nhạc và người nghe cùng sẻ chia cảm xúc.","Đờn ca tài tử is a distinctive folk art of Southern Vietnam, where players and listeners share the same emotions."],
+start:["Bắt đầu khám phá","Start exploring"],
+unT:["UNESCO ghi danh năm 2013","Inscribed by UNESCO in 2013"],
+unP:["Năm 2013, UNESCO ghi danh Nghệ thuật Đờn ca tài tử Nam Bộ vào Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại.","In 2013, UNESCO inscribed the Art of Đờn ca tài tử music and song in Southern Vietnam on the Representative List of the Intangible Cultural Heritage of Humanity."],
+n_home:["Trang chủ","Home"],n_heritage:["Khám phá di sản","Heritage"],n_instruments:["Nhạc cụ","Instruments"],n_artists:["Nghệ nhân","Artists"],n_videos:["Giai điệu tài tử","Melodies"],
+tlT:["Dòng thời gian","Timeline"],
+search:["Tìm kiếm…","Search…"],
+mock:["Dữ liệu minh họa – cần bổ sung thông tin nghệ nhân thực tế.","Sample data – real artist information to be added."],
+vidNote:["Đang cập nhật video. Khi có đường dẫn thật, nút “Xem video” sẽ mở video gốc.","Videos coming soon. Once real links are added, “Watch video” will open the original video."],
+watch:["Xem video","Watch video"],noVid:["Đang cập nhật video","Video coming soon"],
+close:["Đóng","Close"],none:["Không có kết quả","No results"],
+upd:["Đang cập nhật tư liệu","Content coming soon"],
+photo:["Minh họa do AI vẽ – bản demo","AI-drawn illustration – demo"],
+aka:["Tên gọi khác","Also known as"],look:["Đặc điểm nhận diện","Appearance"],role:["Vai trò trong dàn nhạc","Role in the ensemble"],tone:["Âm sắc","Tone"],
+a_born:["Quê quán","Hometown"],a_spec:["Chuyên môn","Specialty"],a_path:["Quá trình gắn bó","Career"],a_give:["Đóng góp","Contributions"],a_title:["Danh hiệu","Titles"],
+fo1:["Giữ hồn tiếng đờn – Ba giải pháp đưa Đờn ca tài tử đến gần du khách và người trẻ tại Cồn Thới Sơn.","Keeping the Soul of the Đờn – Three solutions to bring Đờn ca tài tử closer to visitors and young people at Cồn Thới Sơn."],
+fo2:["Đơn vị thực hiện: [điền tên nhóm / đơn vị]","Produced by: [add team / organization]"],
+fo3:["Bản demo phục vụ cuộc thi – nội dung đang hoàn thiện. Hình minh họa do AI vẽ.","Demo for the contest – content is being completed. Illustrations drawn by AI."]};
+const U=UI.upd;
+const HER=[
+["Nguồn gốc","Origins","Hình thành ở Nam Bộ vào cuối thế kỷ XIX, từ nhạc lễ và nhạc cung đình, hòa vào đời sống vùng sông nước.","Formed in Southern Vietnam in the late 19th century from ritual and court music, then blended into everyday life along the rivers."],
+["Ý nghĩa tên gọi","What the name means","“Tài tử” chỉ những người chơi nhạc bằng niềm đam mê, vì tình yêu nghệ thuật.","“Tài tử” refers to people who play music out of passion and love for the art."],
+["Đặc trưng nghệ thuật","Artistic character","Đờn và ca hòa quyện; người chơi ứng tấu theo cảm xúc trên nền các bài bản.","Instruments and voice blend, and players improvise with feeling on top of set repertoire."],
+["20 bản Tổ","The 20 foundation pieces","Hệ thống 20 bản nền tảng của nghệ thuật tài tử. Phân loại chi tiết: Đang cập nhật tư liệu.","The 20 foundation pieces of the art. Detailed classification: content coming soon."],
+["Không gian sinh hoạt","Where it is played","Sinh hoạt trong cộng đồng. Không gian tại Cồn Thới Sơn: Đang cập nhật tư liệu.","Played within the community. Spaces at Cồn Thới Sơn: content coming soon."],
+["Giá trị văn hóa","Cultural value","Là sợi dây gắn kết cộng đồng, gìn giữ tình quê của người Nam Bộ.","A thread that binds the community and keeps the warmth of Southern hometowns alive."]];
+const TL=[["Cuối thế kỷ XIX","Late 19th century","Đờn ca tài tử hình thành ở Nam Bộ.","Đờn ca tài tử takes shape in Southern Vietnam."],["2013","2013","UNESCO ghi danh vào Danh sách Di sản văn hóa phi vật thể đại diện của nhân loại.","UNESCO inscribes it on the Representative List of the Intangible Cultural Heritage of Humanity."]];
+const INS=[
+{ic:"🪕",n:["Đàn kìm","Đàn kìm"],a:["Đàn nguyệt","Đàn nguyệt (moon lute)"],look:["Đàn hai dây, thân tròn.","A two-string lute with a round body."]},
+{ic:"🎼",n:["Đàn tranh","Đàn tranh"],a:["Đàn thập lục","Đàn thập lục"],look:["Đàn dây gảy, thân dài, nhiều dây.","A long plucked zither with many strings."]},
+{ic:"🎻",n:["Đàn cò","Đàn cò"],a:["Đàn nhị","Đàn nhị"],look:["Đàn hai dây kéo bằng vĩ.","A two-string bowed fiddle."]},
+{ic:"🎸",n:["Guitar phím lõm","Scalloped-fret guitar"],a:U,look:["Guitar có phím được khoét lõm.","A guitar whose frets are scooped out."]},
+{ic:"🎵",n:["Sáo","Bamboo flute (sáo)"],a:U,look:["Nhạc cụ hơi, làm từ ống tre/trúc.","A wind instrument made from a bamboo tube."]},
+{ic:"🥁",n:["Song lang","Song lang"],a:U,look:["Nhạc cụ gõ giữ nhịp.","A percussion instrument that keeps the beat."]}];
+const ART=[1,2,3].map(i=>({n:["Nghệ nhân mẫu "+i,"Sample artist "+i]}));
+const VID=[["Làn điệu đặc sắc","Signature melodies"],["Nghệ nhân biểu diễn nhạc cụ","Artists playing instruments"],["Biểu diễn thực tế tại Nam Bộ","Live performance in the South"],["Trải nghiệm tại Cồn Thới Sơn","Experience at Cồn Thới Sơn"]].map(c=>({c,url:""}));
+const NAV=["home","heritage","instruments","artists","videos"];
+let lang=0;const $=s=>document.querySelector(s);
+const T=x=>Array.isArray(x)?x[lang]:x;
+const BG=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D3C0"/><stop offset="1" stop-color="#F1E3C0"/></linearGradient></defs><rect width="120" height="90" fill="url(#g)"/><circle cx="96" cy="24" r="12" fill="#B4405F" opacity=".85"/><path d="M0 74q15-6 30 0t30 0 30 0 30 0V90H0z" fill="#7E2A44" opacity=".25"/><path d="M0 82q15-6 30 0t30 0 30 0 30 0V90H0z" fill="#7E2A44" opacity=".4"/>`;
+const SV={
+"🪕":`<g transform="rotate(-38 60 48)"><rect x="57" y="6" width="6" height="42" rx="2" fill="#3B2A20"/><rect x="54" y="2" width="12" height="9" rx="3" fill="#7E2A44"/><circle cx="60" cy="62" r="19" fill="#6B4429"/><circle cx="60" cy="62" r="12" fill="none" stroke="#3B2A20" stroke-width="2"/><circle cx="60" cy="62" r="4" fill="#3B2A20"/><path d="M59 10V70M61 10V70" stroke="#FFF6E3" stroke-width=".8"/></g>`,
+"🎼":`<polygon points="12,38 108,30 108,64 12,62" fill="#6B4429"/><polygon points="12,38 108,30 108,35 12,43" fill="#3B2A20"/>${[0,1,2,3,4,5,6,7].map(i=>`<line x1="18" y1="${45+i*2.1}" x2="102" y2="${38+i*3.3}" stroke="#FFF6E3" stroke-width=".7"/>`).join("")}<circle cx="104" cy="47" r="2" fill="#B4405F"/>`,
+"🎻":`<g transform="rotate(-20 60 45)"><rect x="58" y="6" width="4" height="50" rx="2" fill="#3B2A20"/><rect x="50" y="52" width="20" height="20" rx="4" fill="#6B4429"/><ellipse cx="60" cy="62" rx="6" ry="3" fill="#3B2A20"/><path d="M59 8V56M61 8V56" stroke="#FFF6E3" stroke-width=".7"/></g><path d="M20 34L102 68" stroke="#3B2A20" stroke-width="1.6"/>`,
+"🎸":`<g transform="rotate(35 60 45)"><rect x="57.5" y="4" width="5" height="40" fill="#3B2A20"/><rect x="55" y="0" width="10" height="8" rx="2" fill="#7E2A44"/><path d="M60 38c-12 0-14 8-12 14-8 4-8 22 12 22s20-18 12-22c2-6 0-14-12-14z" fill="#B4405F"/><circle cx="60" cy="58" r="6" fill="#3B2A20"/><path d="M58.5 6V62M61.5 6V62M56 14h8M56 22h8M56 30h8" stroke="#FFF6E3" stroke-width=".6"/></g>`,
+"🎵":`<g transform="rotate(-12 60 45)"><rect x="8" y="40" width="104" height="9" rx="4.5" fill="#C9A15B"/><path d="M30 40v9M60 40v9M90 40v9" stroke="#8A6A2F" stroke-width="1.2"/><ellipse cx="22" cy="44.5" rx="3" ry="2" fill="#3B2A20"/><g fill="#3B2A20"><circle cx="70" cy="44.5" r="1.8"/><circle cx="78" cy="44.5" r="1.8"/><circle cx="86" cy="44.5" r="1.8"/><circle cx="96" cy="44.5" r="1.8"/><circle cx="104" cy="44.5" r="1.8"/></g></g>`,
+"🥁":`<rect x="26" y="40" width="34" height="18" rx="9" fill="#6B4429"/><rect x="62" y="40" width="34" height="18" rx="9" fill="#8A5A36"/><circle cx="61" cy="49" r="4" fill="#B4405F"/>`,
+"👤":`<circle cx="60" cy="30" r="9" fill="#C9906B"/><path d="M42 40q18-6 36 0l6 34H36z" fill="#B4405F"/><g transform="rotate(-30 60 60)"><rect x="59" y="36" width="3" height="34" fill="#3B2A20"/><circle cx="60.5" cy="68" r="8" fill="#6B4429"/></g>`,
+"▶":`<path d="M24 66q36 14 72 0l-7 10H31z" fill="#6B4429"/><path d="M52 64l8-16 8 16z" fill="#7E2A44"/><path d="M53 44l7-8 7 8z" fill="#C9A15B"/><circle cx="60" cy="46" r="3" fill="#C9906B"/><circle cx="28" cy="26" r="10" fill="#FFF6E3" opacity=".9"/><path d="M25 21l8 5-8 5z" fill="#B4405F"/>`,
+"📜":`<g fill="#E07A98"><ellipse cx="60" cy="52" rx="7" ry="16"/><ellipse cx="60" cy="52" rx="7" ry="16" transform="rotate(-40 60 62)"/><ellipse cx="60" cy="52" rx="7" ry="16" transform="rotate(40 60 62)"/></g><ellipse cx="60" cy="64" rx="26" ry="5" fill="#7E2A44" opacity=".5"/><circle cx="60" cy="54" r="3" fill="#F1C75B"/>`};
+function ph(k){return `<div class="ph"><svg viewBox="0 0 120 90" aria-hidden="true">${BG}${SV[k]||""}</svg><small>${T(UI.photo)}</small></div>`}
+function render(){
+document.documentElement.lang=lang?"en":"vi";$("#lang").textContent=lang?"Tiếng Việt":"English";
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=T(UI[e.dataset.i]));
+document.querySelectorAll("[data-q]").forEach(e=>e.placeholder=T(UI.search));
+$("#nav").innerHTML=NAV.map(k=>`<a href="#${k}" data-k="${k}">${T(UI["n_"+k])}</a>`).join("");
+$("#homeCards").innerHTML=NAV.slice(1).map((k,i)=>`<a class="card" href="#${k}" style="text-decoration:none;color:inherit">${ph(["📜","🪕","👤","▶"][i])}<h3>${T(UI["n_"+k])}</h3></a>`).join("");
+$("#herGrid").innerHTML=HER.map(h=>`<div class="card"><h3>${T([h[0],h[1]])}</h3><p style="margin:0">${T([h[2],h[3]])}</p></div>`).join("");
+$("#tl").innerHTML=TL.map(t=>`<div><b>${T([t[0],t[1]])}</b><br>${T([t[2],t[3]])}</div>`).join("");
+$("#instGrid").innerHTML=INS.map((x,i)=>`<button class="card" data-s="i${i}" data-t="${T(x.n)}">${ph(x.ic)}<h3 style="margin:0">${T(x.n)}</h3></button>`).join("");
+$("#artGrid").innerHTML=ART.map((x,i)=>`<button class="card" data-s="a${i}" data-t="${T(x.n)}">${ph("👤")}<h3 style="margin:0 0 6px">${T(x.n)}</h3><span class="tag">${T(UI.mock).split(" – ")[0]}</span></button>`).join("");
+$("#vidGrid").innerHTML=VID.map((v,i)=>`<div class="card">${ph("▶")}<span class="tag">${T(v.c)}</span><h3 style="margin:8px 0">${T(UI.noVid)}</h3><button class="btn solid" data-v="${i}">${T(UI.watch)}</button></div>`).join("");
+route();}
+function route(){let k=location.hash.slice(1);if(!NAV.includes(k))k="home";
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+k));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===k));
+window.scrollTo(0,0);}
+function row(k,v){return `<dt>${T(UI[k])}</dt><dd>${T(v)}</dd>`}
+function open(h){$("#dlg").innerHTML=`<button class="x" aria-label="${T(UI.close)}">×</button>${h}`;$("#ov").classList.add("on");$("#dlg .x").focus()}
+function closeM(){$("#ov").classList.remove("on")}
+document.addEventListener("click",e=>{
+const c=e.target.closest("[data-s]");
+if(c){const k=c.dataset.s,i=+k.slice(1);
+if(k[0]==="i"){const x=INS[i];open(`${ph(x.ic)}<h2>${T(x.n)}</h2><dl>${row("aka",x.a)}${row("look",x.look)}${row("role",U)}${row("tone",U)}</dl>`)}
+else{const x=ART[i];open(`${ph("👤")}<h2>${T(x.n)}</h2><p class="note">${T(UI.mock)}</p><dl>${["a_born","a_spec","a_path","a_give","a_title"].map(k=>row(k,U)).join("")}</dl>`)}return}
+const v=e.target.closest("[data-v]");
+if(v){const u=VID[+v.dataset.v].url;if(u)window.open(u,"_blank","noopener");else toast(T(UI.noVid))}
+if(e.target.closest(".x")||e.target.id==="ov")closeM();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+document.addEventListener("input",e=>{const q=e.target.dataset.q;if(!q)return;const s=e.target.value.toLowerCase().trim();let n=0;
+document.querySelectorAll("#"+q+" .card").forEach(c=>{const m=c.dataset.t.toLowerCase().includes(s);c.style.display=m?"":"none";n+=m});
+let m=document.getElementById(q+"m");if(!m){m=document.createElement("p");m.id=q+"m";$("#"+q).after(m)}m.textContent=n?"":T(UI.none)});
+$("#lang").onclick=()=>{lang=1-lang;render()};
+const tb=$("#top");tb.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+addEventListener("scroll",()=>tb.style.display=scrollY>400?"block":"none");
+addEventListener("hashchange",route);
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)}
+render();
+</script>
+</body>
+</html>
